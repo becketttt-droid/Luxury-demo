@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE RESIDENCE | 國際名邸</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;400;600&family=Noto+Serif+TC:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- 1. 核心變數設定 (修改這裡可以改變全站風格) --- */
+        :root {
+            --primary-gold: #c5a059;   /* 奢華金 */
+            --dark-bg: #111111;        /* 深邃黑 */
+            --light-text: #f5f5f5;     /* 珍珠白 */
+            --font-serif: 'Noto Serif TC', serif; /* 標題字體 */
+            --font-sans: 'Montserrat', sans-serif; /* 英文/內文字體 */
+        }
+
+        /* --- 2. 基礎重置與排版 --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--dark-bg);
+            color: var(--light-text);
+            font-family: var(--font-sans);
+            line-height: 1.8;
+            overflow-x: hidden; /* 防止橫向卷軸 */
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-serif);
+            font-weight: 300; /* 高級感通常來自較細的筆畫 */
+            letter-spacing: 0.1em;
+        }
+
+        /* --- 3. 導覽列 (Navbar) --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 30px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: 0.5s;
+            mix-blend-mode: difference; /* 讓文字在任何背景都可見 */
+        }
+        
+        .logo { font-size: 1.2rem; font-weight: 600; letter-spacing: 3px; border: 1px solid white; padding: 5px 15px; }
+        .menu-btn { cursor: pointer; font-size: 0.9rem; letter-spacing: 2px; }
+
+        /* --- 4. 首頁視覺 (Hero Section) --- */
+        .hero {
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 背景圖：這裡使用 Unsplash 的高品質建築圖代替 */
+        .hero-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1600607686527-6fb886090705?q=80&w=2000&auto=format&fit=crop'); 
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.6); /* 降低亮度讓文字更清楚 */
+            transform: scale(1.1);
+            animation: slowZoom 20s infinite alternate; /* 緩慢放大效果 */
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            opacity: 0;
+            animation: fadeUp 1.5s ease-out forwards 0.5s;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--primary-gold);
+        }
+
+        /* --- 5. 通用區塊設定 --- */
+        section {
+            padding: 120px 10%;
+        }
+
+        /* 文字淡入動畫類別 (由 JS 觸發) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- 6. 願景區塊 (文字為主) --- */
+        .vision {
+            text-align: center;
+            background-color: #1a1a1a;
+        }
+        .vision h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: var(--primary-gold);
+        }
+        .vision p {
+            max-width: 600px;
+            margin: 0 auto;
+            color: #aaa;
+            font-size: 1.1rem;
+        }
+
+        /* --- 7. 圖文交錯區塊 (Feature) --- */
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 80px;
+        }
+        .feature:nth-child(even) { flex-direction: row-reverse; } /* 偶數層圖片在右邊 */
+
+        .feature-img {
+            flex: 1;
+            height: 500px;
+            background-size: cover;
+            background-position: center;
+        }
+        .feature-text {
+            flex: 1;
+        }
+        .feature-text h3 { font-size: 2rem; margin-bottom: 20px; color: #fff; }
+        .feature-text p { color: #888; margin-bottom: 30px; }
+        
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            border: 1px solid var(--primary-gold);
+            color: var(--primary-gold);
+            text-decoration: none;
+            transition: 0.3s;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+        }
+        .btn:hover { background: var(--primary-gold); color: #000; }
+
+        /* --- 8. 頁尾 --- */
+        footer {
+            padding: 80px 10%;
+            background: #000;
+            border-top: 1px solid #333;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #555;
+        }
+
+        /* --- RWD 手機版調整 --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .feature { flex-direction: column; gap: 40px; }
+            .feature:nth-child(even) { flex-direction: column; }
+            .feature-img { width: 100%; height: 300px; }
+            section { padding: 80px 5%; }
+        }
+
+        /* --- 動畫關鍵影格 --- */
+        @keyframes slowZoom {
+            from { transform: scale(1); }
+            to { transform: scale(1.15); }
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">THE RESIDENCE</div>
+        <div class="menu-btn">MENU</div>
+    </nav>
+
+    <div class="hero">
+        <div class="hero-bg"></div> <div class="hero-content">
+            <p>TAICHUNG XITUN</p>
+            <h1>極致．隱奢</h1>
+            <p>INTERNATIONAL COLLECTION</p>
+        </div>
+    </div>
+
+    <section class="vision reveal">
+        <h2>定義未來的生活高度</h2>
+        <p>
+            不只是建築，而是對生活的極致想像。<br>
+            座落於城市核心，獨享靜謐綠意，以國際級的視野，打造傳世宅邸。
+        </p>
+    </section>
+
+    <section class="feature reveal">
+        <div class="feature-img" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000&auto=format&fit=crop');"></div>
+        <div class="feature-text">
+            <h3>世紀莊園</h3>
+            <p>由普立茲克獎得主團隊操刀設計，將光影與建築完美融合。挑高大廳與無邊際視野，為您保留城市中最珍貴的一方天地。</p>
+            <a href="#" class="btn">VIEW DETAILS</a>
+        </div>
+    </section>
+
+    <section class="feature reveal">
+        <div class="feature-img" style="background-image: url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=1000&auto=format&fit=crop');"></div>
+        <div class="feature-text">
+            <h3>國際規格</h3>
+            <p>引進頂級建材與智慧居家系統。從入口到私領域，每一個細節都經過無數次推敲，只為呈現最完美的居住體驗。</p>
+            <a href="#" class="btn">AMENITIES</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 THE RESIDENCE. All Rights Reserved.</p>
+        <p style="margin-top: 10px;">台中市西屯區 | 預約鑑賞</p>
+    </footer>
+
+    <script>
+        // 簡單的腳本：當元素進入畫面時，加上 'active' 類別來觸發 CSS 動畫
+        window.addEventListener('scroll', reveal);
+
+        function reveal(){
+            var reveals = document.querySelectorAll('.reveal');
+
+            for(var i = 0; i < reveals.length; i++){
+                var windowheight = window.innerHeight;
+                var revealtop = reveals[i].getBoundingClientRect().top;
+                var revealpoint = 150; // 觸發點的距離
+
+                if(revealtop < windowheight - revealpoint){
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+        
+        // 初始化檢查一次
+        reveal();
+    </script>
+
+</body>
+</html>
