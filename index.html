@@ -3,16 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>THE RESIDENCE | 國際名邸</title>
+    <title>THE KINTSUGI TOWER | 金繼之塔</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;400;600&family=Noto+Serif+TC:wght@300;500;700&display=swap" rel="stylesheet">
     
     <style>
         /* --- 1. 核心變數設定 (修改這裡可以改變全站風格) --- */
         :root {
-            --primary-gold: #c5a059;   /* 奢華金 */
-            --dark-bg: #111111;        /* 深邃黑 */
-            --light-text: #f5f5f5;     /* 珍珠白 */
+            --primary-gold: #d4af37;   /* Art Deco 經典金色 */
+            --dark-bg: #0a0a0a;        /* 深邃黑 */
+            --light-text: #e0e0e0;     /* 珍珠白 */
+            --accent-deco: #1a1a1a;    /* 裝飾紋理背景 */
             --font-serif: 'Noto Serif TC', serif; /* 標題字體 */
             --font-sans: 'Montserrat', sans-serif; /* 英文/內文字體 */
         }
@@ -25,13 +26,16 @@
             color: var(--light-text);
             font-family: var(--font-sans);
             line-height: 1.8;
-            overflow-x: hidden; /* 防止橫向卷軸 */
+            overflow-x: hidden;
+            /* 增加一個細微的 Art Deco 幾何背景紋理 */
+            background-image: repeating-linear-gradient(45deg, var(--accent-deco) 0px, var(--accent-deco) 2px, transparent 2px, transparent 10px);
+            background-size: 20px 20px;
         }
 
         h1, h2, h3 {
             font-family: var(--font-serif);
-            font-weight: 300; /* 高級感通常來自較細的筆畫 */
-            letter-spacing: 0.1em;
+            font-weight: 300;
+            letter-spacing: 0.15em;
         }
 
         /* --- 3. 導覽列 (Navbar) --- */
@@ -44,12 +48,22 @@
             justify-content: space-between;
             align-items: center;
             z-index: 1000;
-            transition: 0.5s;
-            mix-blend-mode: difference; /* 讓文字在任何背景都可見 */
+            mix-blend-mode: difference;
         }
         
-        .logo { font-size: 1.2rem; font-weight: 600; letter-spacing: 3px; border: 1px solid white; padding: 5px 15px; }
-        .menu-btn { cursor: pointer; font-size: 0.9rem; letter-spacing: 2px; }
+        .logo { 
+            font-family: var(--font-serif);
+            font-size: 1.3rem; 
+            font-weight: 700; 
+            letter-spacing: 5px; 
+            color: var(--primary-gold);
+            border: 2px solid var(--primary-gold); 
+            padding: 8px 20px; 
+            /* Art Deco 風格的邊框裝飾 */
+            outline: 2px solid var(--primary-gold);
+            outline-offset: 4px;
+        }
+        .menu-btn { cursor: pointer; font-size: 0.9rem; letter-spacing: 2px; color: var(--primary-gold); }
 
         /* --- 4. 首頁視覺 (Hero Section) --- */
         .hero {
@@ -62,16 +76,17 @@
             overflow: hidden;
         }
 
-        /* 背景圖：這裡使用 Unsplash 的高品質建築圖代替 */
+        /* 背景圖：這裡暫時使用一張很有 Art Deco 氛圍的建築照片替代 */
+        /* 之後你可以換成我們想像的那種「黑色火山岩配金色線條」的 AI 圖 */
         .hero-bg {
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
-            background-image: url('https://images.unsplash.com/photo-1600607686527-6fb886090705?q=80&w=2000&auto=format&fit=crop'); 
+            background-image: url('https://images.unsplash.com/photo-1583843605229-0400cb5da4de?q=80&w=2000&auto=format&fit=crop'); 
             background-size: cover;
             background-position: center;
-            filter: brightness(0.6); /* 降低亮度讓文字更清楚 */
+            filter: brightness(0.5) sepia(0.2); /* 增加一點復古金色調 */
             transform: scale(1.1);
-            animation: slowZoom 20s infinite alternate; /* 緩慢放大效果 */
+            animation: slowZoom 25s infinite alternate;
         }
 
         .hero-content {
@@ -82,24 +97,57 @@
             animation: fadeUp 1.5s ease-out forwards 0.5s;
         }
 
-        .hero h1 {
-            font-size: 4rem;
-            margin-bottom: 20px;
-        }
-
-        .hero p {
-            font-size: 1rem;
-            letter-spacing: 5px;
+        .hero-sub {
+            font-size: 1.1rem;
+            letter-spacing: 8px;
             text-transform: uppercase;
             color: var(--primary-gold);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 30px;
+            /* 文字金色漸層效果 */
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero-architect {
+             font-family: var(--font-serif);
+             font-size: 1.2rem;
+             color: #ccc;
         }
 
         /* --- 5. 通用區塊設定 --- */
         section {
-            padding: 120px 10%;
+            padding: 150px 10%;
+            position: relative;
         }
+        
+        /* 裝飾分隔線 */
+        .deco-line {
+            width: 100px;
+            height: 3px;
+            background: var(--primary-gold);
+            margin: 30px auto;
+            position: relative;
+        }
+        .deco-line::before, .deco-line::after {
+            content: '';
+            position: absolute;
+            width: 10px; height: 10px;
+            background: var(--primary-gold);
+            top: -3.5px;
+            transform: rotate(45deg);
+        }
+        .deco-line::before { left: -15px; }
+        .deco-line::after { right: -15px; }
 
-        /* 文字淡入動畫類別 (由 JS 觸發) */
+
+        /* 文字淡入動畫類別 */
         .reveal {
             opacity: 0;
             transform: translateY(50px);
@@ -110,81 +158,132 @@
             transform: translateY(0);
         }
 
-        /* --- 6. 願景區塊 (文字為主) --- */
+        /* --- 6. 願景區塊 --- */
         .vision {
             text-align: center;
-            background-color: #1a1a1a;
+            background: linear-gradient(to bottom, var(--dark-bg), #111);
         }
         .vision h2 {
-            font-size: 2.5rem;
-            margin-bottom: 40px;
+            font-size: 3rem;
+            margin-bottom: 30px;
             color: var(--primary-gold);
         }
         .vision p {
-            max-width: 600px;
+            max-width: 700px;
             margin: 0 auto;
             color: #aaa;
-            font-size: 1.1rem;
+            font-size: 1.2rem;
+            font-family: var(--font-serif);
         }
 
         /* --- 7. 圖文交錯區塊 (Feature) --- */
         .feature {
             display: flex;
             align-items: center;
-            gap: 80px;
+            gap: 100px;
         }
-        .feature:nth-child(even) { flex-direction: row-reverse; } /* 偶數層圖片在右邊 */
+        .feature:nth-child(even) { flex-direction: row-reverse; }
+
+        .feature-img-box {
+            flex: 1;
+            height: 600px;
+            position: relative;
+        }
+        
+        /* Art Deco 圖片外框裝飾 */
+        .feature-img-box::after {
+            content: '';
+            position: absolute;
+            top: 20px; left: 20px;
+            width: 100%; height: 100%;
+            border: 2px solid var(--primary-gold);
+            z-index: -1;
+        }
 
         .feature-img {
-            flex: 1;
-            height: 500px;
+            width: 100%;
+            height: 100%;
             background-size: cover;
             background-position: center;
+            filter: contrast(1.2) brightness(0.8);
         }
+        
         .feature-text {
-            flex: 1;
+            flex: 0.8;
         }
-        .feature-text h3 { font-size: 2rem; margin-bottom: 20px; color: #fff; }
-        .feature-text p { color: #888; margin-bottom: 30px; }
+        .feature-text h3 { 
+            font-size: 2.2rem; 
+            margin-bottom: 30px; 
+            color: var(--primary-gold); 
+        }
+        .feature-text p { color: #999; margin-bottom: 40px; font-size: 1.05rem; }
         
         .btn {
             display: inline-block;
-            padding: 15px 40px;
-            border: 1px solid var(--primary-gold);
+            padding: 18px 50px;
+            border: 2px solid var(--primary-gold);
             color: var(--primary-gold);
             text-decoration: none;
-            transition: 0.3s;
+            transition: 0.4s;
             font-size: 0.9rem;
-            letter-spacing: 2px;
+            letter-spacing: 3px;
+            position: relative;
+            overflow: hidden;
         }
-        .btn:hover { background: var(--primary-gold); color: #000; }
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(212, 175, 55, 0.4), transparent);
+            transition: 0.6s;
+        }
+        .btn:hover::before {
+            left: 100%;
+        }
+        .btn:hover {
+            background: var(--primary-gold);
+            color: var(--dark-bg);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
 
         /* --- 8. 頁尾 --- */
         footer {
-            padding: 80px 10%;
-            background: #000;
-            border-top: 1px solid #333;
+            padding: 100px 10%;
+            background: #050505;
+            border-top: 3px double var(--primary-gold);
             text-align: center;
-            font-size: 0.8rem;
-            color: #555;
+            font-size: 0.9rem;
+            color: #666;
+            font-family: var(--font-serif);
+        }
+        footer .logo {
+             display: inline-block;
+             margin-bottom: 30px;
+             font-size: 1.5rem;
         }
 
         /* --- RWD 手機版調整 --- */
         @media (max-width: 768px) {
-            .hero h1 { font-size: 2.5rem; }
-            .feature { flex-direction: column; gap: 40px; }
+            nav { padding: 20px; }
+            .logo { font-size: 1rem; padding: 5px 10px; }
+            .hero h1 { font-size: 3rem; line-height: 1.2; }
+            .hero-sub { font-size: 0.9rem; letter-spacing: 3px; }
+            .feature { flex-direction: column; gap: 50px; }
             .feature:nth-child(even) { flex-direction: column; }
-            .feature-img { width: 100%; height: 300px; }
-            section { padding: 80px 5%; }
+            .feature-img-box { width: 100%; height: 400px; }
+            .feature-img-box::after { top: 10px; left: 10px; }
+            .feature-text { padding: 0 20px; }
+            section { padding: 100px 5%; }
         }
 
         /* --- 動畫關鍵影格 --- */
         @keyframes slowZoom {
             from { transform: scale(1); }
-            to { transform: scale(1.15); }
+            to { transform: scale(1.2); }
         }
         @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(30px); }
+            from { opacity: 0; transform: translateY(40px); }
             to { opacity: 1; transform: translateY(0); }
         }
     </style>
@@ -192,68 +291,72 @@
 <body>
 
     <nav>
-        <div class="logo">THE RESIDENCE</div>
+        <div class="logo">金繼之塔</div>
         <div class="menu-btn">MENU</div>
     </nav>
 
     <div class="hero">
-        <div class="hero-bg"></div> <div class="hero-content">
-            <p>TAICHUNG XITUN</p>
-            <h1>極致．隱奢</h1>
-            <p>INTERNATIONAL COLLECTION</p>
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <span class="hero-sub">THE KINTSUGI TOWER</span>
+            <h1>鎏金歲月<br>在雲端重現</h1>
+            <div class="deco-line"></div>
+            <p class="hero-architect">建築大師 黑川龍之介 傳世孤品</p>
         </div>
     </div>
 
     <section class="vision reveal">
-        <h2>定義未來的生活高度</h2>
+        <h2>當東方禪意遇見黃金年代</h2>
+        <div class="deco-line"></div>
         <p>
-            不只是建築，而是對生活的極致想像。<br>
-            座落於城市核心，獨享靜謐綠意，以國際級的視野，打造傳世宅邸。
+            我們不只是建造一座塔，而是復活一個時代。<br><br>
+            以日本「金繼」哲學為引，用黃金修補城市的天際線。將 1920 年代 Art Deco 的輝煌幾何，融入東方深邃的黑漆與火山岩。這是在混亂世界中，對極致美學最狂妄的堅持。
         </p>
     </section>
 
     <section class="feature reveal">
-        <div class="feature-img" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000&auto=format&fit=crop');"></div>
+        <div class="feature-img-box">
+            <div class="feature-img" style="background-image: url('https://images.unsplash.com/photo-1579357342880-6224eb75c949?q=80&w=1000&auto=format&fit=crop');"></div>
+        </div>
         <div class="feature-text">
-            <h3>世紀莊園</h3>
-            <p>由普立茲克獎得主團隊操刀設計，將光影與建築完美融合。挑高大廳與無邊際視野，為您保留城市中最珍貴的一方天地。</p>
-            <a href="#" class="btn">VIEW DETAILS</a>
+            <h3>蓋茨比的狂想殿堂</h3>
+            <p>挑高三十米的迎賓大廳，是黑川龍之介對 Art Deco 的致敬。巨型黃銅幾何吊燈如煙火般凝固在空中，黑白大理石地面倒映著鎏金的光芒。每一步，都彷彿走進費茲傑羅筆下的奢華夢境。</p>
+            <a href="#" class="btn">EXPLORE LOBBY</a>
         </div>
     </section>
 
     <section class="feature reveal">
-        <div class="feature-img" style="background-image: url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=1000&auto=format&fit=crop');"></div>
+        <div class="feature-img-box">
+            <div class="feature-img" style="background-image: url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?q=80&w=1000&auto=format&fit=crop');"></div>
+        </div>
         <div class="feature-text">
-            <h3>國際規格</h3>
-            <p>引進頂級建材與智慧居家系統。從入口到私領域，每一個細節都經過無數次推敲，只為呈現最完美的居住體驗。</p>
-            <a href="#" class="btn">AMENITIES</a>
+            <h3>懸浮於塵世之上的金池</h3>
+            <p>位於頂層的無邊際泳池，底部鋪砌著二十四萬片手工金色馬賽克。在夕陽西下時，整座泳池化為流動的黃金。在這裡，您不是在游泳，而是在城市的頂端加冕。</p>
+            <a href="#" class="btn">VIEW AMENITIES</a>
         </div>
     </section>
 
     <footer>
-        <p>&copy; 2026 THE RESIDENCE. All Rights Reserved.</p>
-        <p style="margin-top: 10px;">台中市西屯區 | 預約鑑賞</p>
+        <div class="logo">金繼之塔</div>
+        <p>THE KINTSUGI TOWER by Kurokawa Ryunosuke</p>
+        <div class="deco-line" style="width: 50px; margin: 20px auto; opacity: 0.5;"></div>
+        <p>&copy; 2026 虛構地產開發. All Rights Reserved.</p>
+        <p style="margin-top: 15px; letter-spacing: 2px;">預約鑑賞 (02) 0000-8888</p>
     </footer>
 
     <script>
-        // 簡單的腳本：當元素進入畫面時，加上 'active' 類別來觸發 CSS 動畫
         window.addEventListener('scroll', reveal);
-
         function reveal(){
             var reveals = document.querySelectorAll('.reveal');
-
             for(var i = 0; i < reveals.length; i++){
                 var windowheight = window.innerHeight;
                 var revealtop = reveals[i].getBoundingClientRect().top;
-                var revealpoint = 150; // 觸發點的距離
-
+                var revealpoint = 100;
                 if(revealtop < windowheight - revealpoint){
                     reveals[i].classList.add('active');
                 }
             }
         }
-        
-        // 初始化檢查一次
         reveal();
     </script>
 
